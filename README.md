@@ -2,7 +2,7 @@
 
 AdAegis の Android・iOS版。広告関連の通信を端末でブロックすることを目指す開発プロジェクトです。
 
-**現状：要件・設計段階。アプリ本体は未実装、未配布。**
+**現状：共通ルール候補・検証用コンパイラ試作。Android/iOSアプリ本体は未実装、未配布。**
 
 ## プラットフォーム
 
@@ -22,3 +22,7 @@ AdAegis の Android・iOS版。広告関連の通信を端末でブロックす�
 - [Apple Content Blocker](https://developer.apple.com/documentation/SafariServices/creating-a-content-blocker)
 - [Safari Web Extension](https://developer.apple.com/documentation/safariservices/blocking-content-with-your-safari-web-extension)
 - [Chrome Web Store: モバイルの拡張機能非対応](https://support.google.com/chrome_webstore/answer/1698338)
+
+
+## 共通ルールの開発
+[共通ルールの実装準備](docs/shared-rules.md) を参照。Python基準実装と8件の単体試験を同梱。実VPN・Safari実機動作は未検証。

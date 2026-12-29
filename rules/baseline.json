@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "source": "AdAegis desktop proposed baseline PR #1 commit 95c29c5",
+  "domains": [
+    "doubleclick.net",
+    "googlesyndication.com",
+    "googleadservices.com",
+    "adnxs.com",
+    "criteo.com",
+    "criteo.net",
+    "rubiconproject.com",
+    "pubmatic.com",
+    "openx.net",
+    "casalemedia.com",
+    "adsrvr.org",
+    "advertising.com",
+    "scorecardresearch.com",
+    "yieldmo.com",
+    "smartadserver.com",
+    "adform.net"
+  ],
+  "note": "Development candidate only. Android DNS cannot discriminate first/third-party context; default off, requires explicit user enablement. Safari baseline uses third-party classification."
+}
