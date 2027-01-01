@@ -2,7 +2,19 @@
 
 AdAegis の Android・iOS版。広告関連の通信を端末でブロックすることを目指す開発プロジェクトです。
 
-**現状：共通ルール候補・検証用コンパイラ試作。Android/iOSアプリ本体は未実装、未配布。**
+**Android のオフライン判定試験まで実装。実際の広告通信の遮断とiOS版は未実装です。**
+
+## Android 試用版の実画面
+
+Android 15 エミュレーターで初期OFF、判定ON、例外と手動指定を併用した状態を撮影しました。
+
+<img src="android-trial/home.webp" width="31%" alt="初期OFF"> <img src="android-trial/active.webp" width="31%" alt="模擬遮断2件"> <img src="android-trial/manual.webp" width="31%" alt="例外の許可と手動指定">
+
+4つの架空ドメインを対象に、ビルド時に tools/rules.py の dns_decision で8通りの結果を計算します。画面のスイッチで結果を比較できます。再起動でOFFに戻ります。VPN起動・DNS問い合わせ・通信権限・ログ保存はありません。仮アイコンとJavaの試験画面は将来のKotlin版とは独立しています。
+
+[生成時の検証記録](https://github.com/TKWebSE/AdAegis-Mobile/actions/runs/53105323185) では既存の8テスト、32判定、署名と固定契約、例外優先と再起動を確認しました。実機のVPN同意、競合・暗号化DNS・復旧は未検証です。
+
+Linux、Python 3.10以上、JDK 17、Android SDK Platform 35・Build Tools 35.0.0、OpenSSL、zip を用意し、ANDROID_HOME を設定して `bash android-trial/build-trial.sh` を実行します。Android 8以上、試用ID `io.github.tkwebse.adaegis.trial`、0.1.0-trial（1）。署名は使い捨てで上書きできません。本人承認後の検証専用端末を想定します。正式証明書の比較値は合成値です。通常の試験CIに残すのは画面記録のみです。
 
 ## プラットフォーム
 

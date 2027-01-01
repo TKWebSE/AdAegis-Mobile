@@ -40,40 +40,6 @@ jobs:
           assert r["size"] == len(data) and r["sha256"] == hashlib.sha256(data).hexdigest()
           print(json.dumps(r))
           PY
-      - name: Encrypt one trial for private verification
-        run: |
-          cat > "$RUNNER_TEMP/recipient.pem" <<'EOF'
-          -----BEGIN CERTIFICATE-----
-          MIIEETCCAnmgAwIBAgIUCaQd4pRINrEQR+gtzmAHoxzoTLcwDQYJKoZIhvcNAQEL
-          BQAwGDEWMBQGA1UEAwwNVHJpYWxUcmFuc2ZlcjAeFw0yNzAxMDEwNzExNDZaFw0y
-          NzAxMDMwNzExNDZaMBgxFjAUBgNVBAMMDVRyaWFsVHJhbnNmZXIwggGiMA0GCSqG
-          SIb3DQEBAQUAA4IBjwAwggGKAoIBgQCnvwYR9sX0ZejmQ2bHmomnLt9FMxWBlFur
-          5Y4Kgzj1nOKuXPBQEJlTCwep/0jt0DhbESC9qY+d9uHLPyjGpr/IZPZMhNiC04vm
-          gwP5hdCHkJn1FLyWtoPQvgCKuaxwTpmr95NE6/u9wO6zZLq0YdLhfn1uiEPCX9h0
-          wucuvYW+g6PTwAfFNhRwbv2CG1ICic4+G6Py2CNQSDbLtGMCnT6TNBEzfBOE0kMc
-          ECpbXPKFyy+x3MNxt59nslVvlcEOeajPaf03zZ6ryuyL2qEMaDxSEt/qFOpFO+nr
-          +Y5e8SF2/5SLEP4u8CJHKJMSLfUwzBq/U7EXnNQ6qc6qsQXwVd1IcQjSyir3Gf45
-          QTeJwtNXpNkRrLOe+dK4lkRmAf1igzWTiM2Fftaft1aKYi8cZjltrlgGzOgI3Wj/
-          9tP9E58esiyMqyLmvClRk8s2mkEuEaeFhyaWKXlsyW1IYNPagTMrZsRpM7RK17Eb
-          7OxfnOBxOFj5w9e0U/ON0wa+LUHj+uUCAwEAAaNTMFEwHQYDVR0OBBYEFIrECR5a
-          los+5ehrK6k+/ZoJ4Mn7MB8GA1UdIwQYMBaAFIrECR5alos+5ehrK6k+/ZoJ4Mn7
-          MA8GA1UdEwEB/wQFMAMBAf8wDQYJKoZIhvcNAQELBQADggGBAGx78NW8LFWSZYXW
-          Pb9ibUfUNNc5v6b2gXCUR4PMKfGZyLRqbW+5Fp9lAvPF5M/8hqyeqzyfpDXhJOw2
-          swlm4DpY+sLxAq+yztMZ3DESftNPCrbJtAp3dpcahhBRKcQWi+BMuj6QqfQZyW0A
-          WvxH+VPZZTPeW6FgooVFWntjWnesx1y5h0zJi4YGA5bqPglSCfAZMrPWVVdOTPfq
-          MrLTTRu1+HJ3e68sSGCXOq7f1KnPE1h/KxLYORxChk1BW1oBTBhWq1zlHtNScfQM
-          9TeV1IZNBlm1h+yXGhdS9CR9+Ov2UH/YVOyp6rxD8vvOTZowM0SfNdjcMmKH5W0V
-          RI+po2X/Wfx7JQYWrGCPBzoa4sIRJvRSfPd0ZS95BjweCRmSQWoX2+7ZE0HI5gcC
-          daCBqLm6fGDs8TVXtna8nw0TIadjX4Lb9xPfj0k/3xWqITMmO5/3iiYm3wG+J76T
-          hFp9luOXDU7LJylv8AJO6bkUkj9cYAMvmFcenmxdFjOcvHdO2g==
-          -----END CERTIFICATE-----
-          EOF
-          openssl cms -encrypt -binary -aes256 -in AdAegis-0.1.0-trial.apk -outform DER -out trial.cms "$RUNNER_TEMP/recipient.pem"
-      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
-        with:
-          name: sealed-trial
-          path: trial.cms
-          retention-days: 1
       - name: Test on disposable Android 15 emulator
         timeout-minutes: 10
         run: |
